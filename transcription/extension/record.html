@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reel to Skill · Recorder</title>
+<style>
+body{max-width:580px;margin:10vh auto;padding:24px;background:#f6f6f0;color:#172f2c;font:17px/1.6 system-ui}
+button,a{font:inherit;color:#116352}button{padding:10px 20px;cursor:pointer}
+button:disabled{opacity:.4}
+</style>
+<h1>Record a tutorial</h1>
+<p>Choose the Instagram tab and turn on “Share tab audio”. Play the Reel once, then return here to stop. Chrome requests screen sharing, but only audio is recorded. Record only with permission.</p>
+<button id="start">Choose tab</button>
+<button disabled id="stop">Stop &amp; save</button>
+<p role="status" id="message">Recording stops automatically after 10 minutes.</p>
+<a href="http://127.0.0.1:8000/" target="_blank" rel="noopener">Open local app to upload the saved WebM →</a>
+<script src="record.js"></script>
+</html>

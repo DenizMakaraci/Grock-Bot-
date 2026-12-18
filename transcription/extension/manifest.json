@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Reel to Skill • Audio capture",
+  "version": "0.1.0",
+  "description": "Record audio from a tab you select and save a local WebM.",
+  "action": {"default_title": "Open recorder"},
+  "background": {"service_worker": "worker.js"}
+}
