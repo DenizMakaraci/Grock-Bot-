@@ -1,17 +1,6 @@
 {
-  "app": {
-    "[project]/app/page": [
-      "static/media/03fc1b4a8d284b5e-s.p.af4fcd24.woff2",
-      "static/media/5f402bd2d8eef81a-s.p.b72f0478.woff2",
-      "static/media/99e609270109b47d-s.p.35f00e06.woff2"
-    ],
-    "[project]/app/playground/page": [
-      "static/media/03fc1b4a8d284b5e-s.p.af4fcd24.woff2",
-      "static/media/5f402bd2d8eef81a-s.p.b72f0478.woff2",
-      "static/media/99e609270109b47d-s.p.35f00e06.woff2"
-    ]
-  },
-  "appUsingSizeAdjust": true,
+  "app": {},
+  "appUsingSizeAdjust": false,
   "pages": {},
   "pagesUsingSizeAdjust": false
 }
