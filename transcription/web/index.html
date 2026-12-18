@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel to Skill</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><b>◩ &nbsp; Reel to Skill</b><small>LOCAL WORKSPACE</small></header>
+<h1>Turn a tutorial into a skill.</h1>
+<p>Extract the spoken steps, refine the instructions and export a Markdown file.</p>
+<section>
+<label for="file">Choose a recording</label>
+<input id="file" type="file" accept=".mp4,.mov,.webm,.m4a,.mp3,.wav">
+<p>Up to 100 MB and 10 minutes. Only use recordings you have permission to process. Extraction sends audio and transcript to OpenAI.</p>
+<button id="extract" disabled>Extract skill →</button>
+<button class="light" id="demo">Try a sample</button>
+</section>
+<p role="status" id="status"></p>
+<div id="results" hidden>
+<article><label for="transcript">Transcript</label><textarea id="transcript" readonly></textarea>
+<button class="light" id="saveText">Save transcript</button></article>
+<article><label for="skill">Skill draft · editable</label><textarea id="skill" spellcheck="false"></textarea>
+<button id="saveSkill">Download SKILL.md</button></article>
+</div>
+</main>
+<script src="app.js"></script>
+</html>
