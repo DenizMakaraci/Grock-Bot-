@@ -1,0 +1,13 @@
+@import "tailwindcss";
+:root { --paper:#efe8dc; --sheet:#f7f3eb; --ink:#1c1916; --muted:#6f675e; --line:#d9d0c3; --moss:#2c4a3e; --warn:#8d3b2f; --background:var(--paper); --foreground:var(--ink); }
+@theme inline { --color-background:var(--background); --color-foreground:var(--foreground); --font-sans:var(--font-plex); --font-serif:var(--font-newsreader); --font-mono:var(--font-plex-mono); }
+body { background:var(--paper); color:var(--ink); font-family:var(--font-plex), "IBM Plex Sans", sans-serif; }
+:focus-visible { outline:2px solid var(--moss); outline-offset:2px; }
+.panel { background:var(--sheet); border:1px solid var(--line); }
+.btn { border:1px solid var(--ink); background:var(--ink); color:var(--sheet); min-height:44px; padding:0 .9rem; font-size:14px; }
+.btn-ghost { background:transparent; color:var(--ink); }
+.btn:disabled { opacity:.45; }
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .4s ease both; }
+  @keyframes rise { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
+}
