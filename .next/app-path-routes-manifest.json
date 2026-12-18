@@ -1,0 +1,8 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/api/export/route": "/api/export",
+  "/api/playground/route": "/api/playground",
+  "/favicon.ico/route": "/favicon.ico",
+  "/page": "/",
+  "/playground/page": "/playground"
+}

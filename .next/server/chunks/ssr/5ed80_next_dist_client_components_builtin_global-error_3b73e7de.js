@@ -1,0 +1,3 @@
+module.exports=[71713,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(38846);a.n(d("[project]/Grock-Bot-/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},99664,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(38846);a.n(d("[project]/Grock-Bot-/node_modules/next/dist/client/components/builtin/global-error.js"))},51053,a=>{"use strict";a.i(71713);var b=a.i(99664);a.n(b)}];
+
+//# sourceMappingURL=5ed80_next_dist_client_components_builtin_global-error_3b73e7de.js.map

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/playground": {
+      "maxDuration": 30
+    },
+    "/api/export": {}
+  }
+}
