@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcribe · Reel to Skill</title>
+<link rel="stylesheet" href="style.css">
+<style>textarea{height:120px}input,textarea{margin-bottom:16px;padding:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}</style>
+<main>
+<header><b>◩ &nbsp; Reel to Skill</b><a href="/">Skill editor</a></header>
+<h1>Transcribe a tutorial</h1>
+<p>Start with a public Reel. If Instagram blocks access, upload a recording or paste text.</p>
+<section>
+<form>
+<label for="url">Reel URL</label>
+<input id="url" name="url" type="url" placeholder="https://www.instagram.com/reel/…">
+<label for="file">Video or audio · overrides URL fetching</label>
+<input id="file" name="file" type="file" accept="video/*,audio/*">
+<label for="transcript">Transcript · skips all media processing</label>
+<textarea id="transcript" name="transcript" placeholder="Paste your transcript here"></textarea>
+<label for="title">Optional title</label>
+<input id="title" name="title">
+<p>Process only authorized media, up to 100 MB and 10 minutes. Audio goes to OpenAI unless local Whisper is configured.</p>
+<button type="submit">Get transcript →</button>
+</form>
+<p role="status"></p>
+<pre dir="auto"></pre>
+</section>
+</main>
+<script src="transcribe.js"></script>
+</html>

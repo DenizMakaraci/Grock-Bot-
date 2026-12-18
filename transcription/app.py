@@ -1,7 +1,6 @@
 """Single-user, local Reel to Skill server."""
 import json
 import os
-import subprocess
 import tempfile
 from pathlib import Path
 
@@ -13,11 +12,13 @@ from pydantic import BaseModel, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from transcription import LIMIT, audio, router
+
 ROOT = Path(__file__).parent
 load_dotenv(ROOT / ".env")
 app = FastAPI()
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
-LIMIT = 100_000_000
+app.include_router(router)
 API = "https://api.openai.com/v1"
 
 
@@ -52,31 +53,6 @@ def demo():
     return {"transcript": "For a creative brief, start with your notes. Who is it for? "
             "What's the goal? List the deliverable and deadline. Ask about gaps and check "
             "everything against the notes.", "skill": skill.markdown()}
-
-
-def audio(path):
-    # Restrict input demuxers to local media, excluding playlists.
-    try:
-        result = subprocess.run([
-            "ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "file",
-            "-format_whitelist", "mov,matroska,webm,mp3,wav", "-i", str(path),
-            "-map", "0:a:0", "-t", "601", "-ac", "1", "-ar", "16000",
-            "-f", "s16le", "pipe:1"], capture_output=True, timeout=90)
-    except FileNotFoundError:
-        raise HTTPException(503, "Install FFmpeg and restart the server.")
-    except subprocess.TimeoutExpired:
-        raise HTTPException(422, "Audio extraction timed out.")
-    if result.returncode or not result.stdout:
-        raise HTTPException(422, "Choose a valid recording with an audio track.")
-    if len(result.stdout) > 600 * 32000:
-        raise HTTPException(413, "Trim the recording to 10 minutes or less.")
-    import io
-    import wave
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as stream:
-        stream.setparams((1, 2, 16000, 0, "NONE", "NONE"))
-        stream.writeframes(result.stdout)
-    return buf.getvalue()
 
 
 def generate(path, key):
